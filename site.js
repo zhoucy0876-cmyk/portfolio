@@ -46,37 +46,12 @@
     return category ? category.label : '未分类';
   }
 
-  function renderHomeCatalog() {
-    const container = doc.getElementById('home-catalog');
-    if (!container) return;
-
-    container.innerHTML = '';
-    const activeCategories = allCategories.filter((category) => countFor(category.id) > 0);
-
-    if (!activeCategories.length) {
-      container.appendChild(el('p', 'empty-note', '作品正在整理中。'));
-      return;
-    }
-
-    activeCategories.forEach((category, index) => {
-      const row = el('a', 'category-row');
-      row.href = 'works.html#' + category.id;
-      row.appendChild(el('span', 'category-index', pad(index + 1)));
-
-      const main = el('span', 'category-main');
-      main.appendChild(el('span', 'category-label', category.label));
-      if (category.note) main.appendChild(el('span', 'category-note', category.note));
-      row.appendChild(main);
-
-      row.appendChild(el('span', 'category-count', countFor(category.id) + ' 件作品'));
-      row.appendChild(el('span', 'category-arrow', '→'));
-      container.appendChild(row);
-    });
-  }
-
   function renderWorkTile(work, index) {
     const tile = el(work.link ? 'a' : 'div', 'work-tile');
-    if (work.link) tile.href = work.link;
+    if (work.link) {
+      tile.href = work.link;
+      tile.setAttribute('aria-label', (work.label || '查看作品') + '：' + work.title);
+    }
     tile.dataset.category = work.category || '';
     tile.dataset.reveal = '';
     tile.style.transitionDelay = Math.min(index * 60, 180) + 'ms';
@@ -91,47 +66,38 @@
       head.appendChild(el('span', 'tile-rank-title', '2024 · 福建九市'));
       head.appendChild(el('span', 'tile-rank-meta', '排名'));
       plate.appendChild(head);
+      const ranks = el('div', 'tile-ranks');
       work.tile.items.forEach((item) => {
         const row = el('div', 'tile-rank-row');
-        row.appendChild(el('span', 'tile-rank-label', item.label));
-        const track = el('span', 'tile-rank-track');
-        const fill = el('span', 'tile-rank-fill');
-        fill.style.setProperty('--w', String(item.width) + '%');
-        track.appendChild(fill);
-        row.appendChild(track);
         row.appendChild(el('span', 'tile-rank-value', item.value));
-        plate.appendChild(row);
+        row.appendChild(el('span', 'tile-rank-label', item.label));
+        ranks.appendChild(row);
       });
-      plate.appendChild(el('p', 'tile-rank-note', '同一座城市，换一把尺子，排名就会变。'));
+      plate.appendChild(ranks);
+      plate.appendChild(el('p', 'tile-rank-note', '同一座城市，三种衡量方式。'));
       media.appendChild(plate);
     } else if (work.image) {
       const img = el('img');
       img.src = work.image;
       img.alt = work.imageAlt || work.title;
-      img.loading = 'eager';
+      img.loading = 'lazy';
+      img.decoding = 'async';
       if (work.slug === 'sleep-earlier') {
         img.style.viewTransitionName = 'poster-cover';
+        img.width = 1086;
+        img.height = 1448;
       }
       media.appendChild(img);
     } else {
       media.appendChild(el('div', 'work-tile-placeholder', categoryLabel(work.category)));
     }
-    const action = el('span', 'work-tile-action', '查看 ↗');
-    action.setAttribute('aria-hidden', 'true');
-    media.appendChild(action);
-    const cursor = el('span', 'work-tile-cursor', '查看 ↗');
-    cursor.setAttribute('aria-hidden', 'true');
-    media.appendChild(cursor);
-    tile.appendChild(media);
-
     const content = el('div', 'work-tile-content');
     const meta = el('div', 'work-tile-meta');
-    meta.appendChild(el('span', 'work-tile-index', pad(index + 1)));
     meta.appendChild(el('span', 'work-tile-category', categoryLabel(work.category)));
     meta.appendChild(el('span', 'work-tile-year', String(work.year)));
     content.appendChild(meta);
 
-    const title = el('h3', 'work-tile-title', work.title);
+    const title = el(doc.body.dataset.page === 'catalog' ? 'h2' : 'h3', 'work-tile-title', work.title);
     if (work.link) {
       title.style.viewTransitionName = 'work-title-' + (work.slug || String(index + 1));
     }
@@ -141,26 +107,13 @@
       content.appendChild(el('p', 'work-tile-summary', work.summary));
     }
 
-    if (Array.isArray(work.facts) && work.facts.length) {
-      const facts = el('dl', 'work-tile-facts');
-      work.facts.forEach((fact) => {
-        const row = el('div');
-        row.appendChild(el('dt', '', fact.value));
-        row.appendChild(el('dd', '', fact.label));
-        facts.appendChild(row);
-      });
-      content.appendChild(facts);
+    if (work.link) {
+      const action = el('span', 'work-tile-action', (work.label || '了解作品') + ' ›');
+      action.setAttribute('aria-hidden', 'true');
+      content.appendChild(action);
     }
-
-    const tags = el('div', 'work-tile-tags');
-    if (work.type) tags.appendChild(el('span', 'work-tile-type', work.type));
-    if (Array.isArray(work.tags)) {
-      work.tags.forEach((tag) => tags.appendChild(el('span', 'work-tile-tag', tag)));
-    }
-    if (tags.children.length) content.appendChild(tags);
-
-    if (work.link) content.appendChild(el('span', 'work-tile-arrow', '↗'));
     tile.appendChild(content);
+    tile.appendChild(media);
     return tile;
   }
 
@@ -169,7 +122,7 @@
     if (!container) return;
 
     container.innerHTML = '';
-    const homeWorks = sortWorks(works).sort((a, b) => {
+    const homeWorks = sortWorks(works).filter((work) => work.slug !== 'xiamen').sort((a, b) => {
       return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
     });
 
@@ -182,34 +135,50 @@
     homeWorks.forEach((work, index) => {
       container.appendChild(renderWorkTile(work, index));
     });
-    initWorkCardInteractions();
   }
 
-  function initWorkCardInteractions() {
-    if (reduceMotion) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  function initStudy() {
+    const controls = doc.getElementById('study-controls');
+    const work = works.find((item) => item.slug === 'xiamen');
+    if (!controls || !work) return;
 
-    doc.querySelectorAll('.work-tile').forEach((tile) => {
-      const media = tile.querySelector('.work-tile-media');
-      const cursor = tile.querySelector('.work-tile-cursor');
-      if (!media || !cursor) return;
+    const number = doc.getElementById('study-number');
+    const marker = doc.getElementById('study-marker');
+    const positions = [...doc.querySelectorAll('.study-scale > span:not(.study-marker)')];
+    const notes = [
+      '人口规模位列第三，城市的表现还需要其他尺度。',
+      '城镇化率位列第一；人口规模与城市化程度并不同步。',
+      '人均 GDP 位列第二，同样不能用总量代替。',
+    ];
+    let animation;
 
-      function moveCursor(event) {
-        const rect = media.getBoundingClientRect();
-        const x = Math.min(Math.max(event.clientX - rect.left, 34), Math.max(34, rect.width - 34));
-        const y = Math.min(Math.max(event.clientY - rect.top, 24), Math.max(24, rect.height - 24));
-        cursor.style.setProperty('--x', x + 'px');
-        cursor.style.setProperty('--y', y + 'px');
+    controls.hidden = false;
+    controls.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button || button.getAttribute('aria-pressed') === 'true') return;
+      const index = Number(button.dataset.studyIndex);
+      const rank = Number(work.tile.items[index].value.replace(/\D/g, ''));
+      [...controls.children].forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      number.textContent = String(rank);
+      doc.getElementById('study-value').textContent = work.facts[index].value;
+      doc.getElementById('study-unit').textContent = work.facts[index].label.split(' · ')[0];
+      doc.getElementById('study-note').textContent = notes[index];
+      marker.style.setProperty('--rank-step', rank - 1);
+      positions.forEach((item, position) => item.classList.toggle('is-current', position === rank - 1));
+      if (!reduceMotion) {
+        if (animation) animation.cancel();
+        animation = number.animate([{ opacity: .35, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' });
       }
-
-      media.addEventListener('pointerenter', () => tile.classList.add('is-pointer'));
-      media.addEventListener('pointermove', moveCursor);
-      media.addEventListener('pointerleave', () => tile.classList.remove('is-pointer'));
     });
   }
 
   function getFilter() {
-    const hash = decodeURIComponent(window.location.hash.slice(1));
+    let hash;
+    try {
+      hash = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      return 'all';
+    }
     return hash && hash !== 'all' && findCategory(hash) ? hash : 'all';
   }
 
@@ -227,7 +196,9 @@
       : '';
 
     container.innerHTML = '';
-    const options = [{ id: 'all', label: '全部' }].concat(allCategories);
+    const options = [{ id: 'all', label: '全部' }].concat(
+      allCategories.filter((category) => countFor(category.id) > 0 || category.id === activeFilter)
+    );
 
     options.forEach((option) => {
       const button = el('button', 'filter-button');
@@ -240,11 +211,8 @@
       button.appendChild(el('span', 'filter-count', String(count)));
       button.addEventListener('click', () => {
         const target = option.id === 'all' ? 'all' : option.id;
-        if (window.location.hash.slice(1) === target) {
-          renderCatalog();
-        } else {
-          window.location.hash = target;
-        }
+        if (activeFilter === target) return;
+        window.location.hash = target;
       });
       container.appendChild(button);
     });
@@ -270,14 +238,12 @@
     const count = doc.getElementById('catalog-count');
     if (!list) return;
 
-    list.classList.add('is-changing');
-
     const activeFilter = getFilter();
     const activeWorks = activeFilter === 'all'
       ? sortWorks(works)
       : sortWorks(works.filter((work) => work.category === activeFilter));
 
-    if (count) count.textContent = works.length + ' 件作品';
+    if (count) count.textContent = pad(works.length) + ' 件作品 / 持续更新';
     renderFilters(activeFilter);
 
     list.innerHTML = '';
@@ -292,27 +258,6 @@
     if (status) {
       status.textContent = '显示' + filterLabel(activeFilter) + '，共 ' + activeWorks.length + ' 件作品';
     }
-
-    if (activeFilter !== 'all') {
-      const target = doc.getElementById('catalog-list');
-      if (target) {
-        window.setTimeout(() => {
-          target.classList.add('is-visible');
-          target.querySelectorAll('[data-reveal]').forEach((item) => item.classList.add('is-visible'));
-          const styles = window.getComputedStyle(root);
-          const navHeight = parseFloat(styles.getPropertyValue('--nav-h')) || 64;
-          const filterHeight = parseFloat(styles.getPropertyValue('--filter-h')) || 58;
-          const top = target.getBoundingClientRect().top + window.scrollY - navHeight - filterHeight - 16;
-          const previousScrollBehavior = root.style.scrollBehavior;
-          root.style.scrollBehavior = 'auto';
-          window.scrollTo(0, Math.max(0, top));
-          root.style.scrollBehavior = previousScrollBehavior;
-        }, 80);
-      }
-    }
-
-    initWorkCardInteractions();
-    window.requestAnimationFrame(() => list.classList.remove('is-changing'));
   }
 
   function initCatalog() {
@@ -356,7 +301,7 @@
 
     if (page === 'home') {
       renderHomeWorks();
-      renderHomeCatalog();
+      initStudy();
     }
 
     if (page === 'catalog') {

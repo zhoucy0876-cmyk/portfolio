@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>周成宇 · 作品集</title>
 <meta name="description" content="周成宇的作品集。厦门大学新闻传播学院 2026 级，关注信息如何被核对、理解与表达。">
-<meta name="theme-color" content="#f7f7f5">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-home" data-page="home">
@@ -14,12 +15,10 @@
 <header class="nav">
   <div class="shell nav-inner">
     <a class="brand" href="index.html" aria-label="周成宇作品集首页">
-      <span class="brand-mark" aria-hidden="true">周</span>
-      <span class="brand-text">周成宇 / 数据与文字</span>
+      <span class="brand-text">周成宇 <span class="brand-description">作品集</span></span>
     </a>
     <nav class="nav-links" aria-label="主导航">
-      <a href="works.html">目录</a>
-      <a href="#works">作品</a>
+      <a href="works.html">作品</a>
       <a href="#about">关于</a>
       <a href="#contact">联系</a>
     </nav>
@@ -30,85 +29,101 @@
   <section class="hero">
     <div class="shell hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">2026 · 厦门大学 新闻传播学院</p>
-        <h1>周成宇</h1>
-        <p class="hero-lede">我在厦门大学读新闻传播，关心复杂的信息怎样被核对、被理解，也被更好地讲出来。</p>
+        <p class="eyebrow">周成宇 · 厦门大学新闻传播学院</p>
+        <h1>
+          从厦门出发，<br><span>把问题讲清楚。</span>
+        </h1>
+        <p class="hero-lede">用数据理解城市，用设计让信息被看见。<br>这里放着我的作品，也记录判断如何形成。</p>
         <div class="hero-actions">
-          <a class="button-primary" href="works.html">查看目录 <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#works">读精选作品</a>
+          <a class="button-primary" href="#works">浏览作品 <span aria-hidden="true">›</span></a>
+          <a class="text-link" href="#approach">我的工作方式 <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="hero-location"><span>数据 · 文字 · 视觉</span><span>在厦门，持续观察</span></p>
       </div>
-      <a class="hero-visual" href="work-sleep-earlier.html" aria-label="查看精选作品：早睡一小时，今晚放下手机">
-        <img src="assets/sleep-earlier-hero.webp" alt="夜间卧室里，暖色台灯、床边的手机和显示 23:00 的电子钟，来自早睡一小时海报。" width="1086" height="820">
-        <span class="hero-visual-caption">
-          <span>2026 · 设计</span>
-          <span>早睡一小时，今晚放下手机 ↗</span>
-        </span>
-      </a>
+      <section class="hero-study" aria-labelledby="study-title">
+        <div class="study-heading"><span>从一个问题开始</span><span>2024 · 福建九市</span></div>
+        <h2 id="study-title">同一座厦门，<br>为什么有三个排名？</h2>
+        <div class="study-controls" id="study-controls" role="group" aria-label="选择观察厦门的指标" hidden>
+          <button type="button" data-study-index="0" aria-pressed="true">人口</button>
+          <button type="button" data-study-index="1" aria-pressed="false">城镇化率</button>
+          <button type="button" data-study-index="2" aria-pressed="false">人均 GDP</button>
+        </div>
+        <div class="study-result" role="status" aria-live="polite" aria-atomic="true">
+          <p class="study-rank">第 <strong id="study-number">3</strong> 位</p>
+          <p class="study-fact"><strong id="study-value">535 万</strong><span id="study-unit">2024 年末常住人口</span></p>
+          <p class="study-note" id="study-note">人口规模位列第三，城市的表现还需要其他尺度。</p>
+        </div>
+        <div class="study-scale" aria-hidden="true">
+          <span class="study-marker" id="study-marker" style="--rank-step:2"></span>
+          <span>1</span><span>2</span><span class="is-current">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+        </div>
+        <div class="study-footer"><span>九座城市，换一把尺子。</span><a class="text-link" href="work-xiamen.html">阅读数据故事 <span aria-hidden="true">↗</span></a></div>
+      </section>
     </div>
   </section>
 
   <section class="section section-white selected-works" id="works">
     <div class="shell">
-      <div class="section-head" data-reveal>
-        <p class="section-number">01</p>
+      <div class="section-head">
         <div class="section-heading">
-          <h2>作品</h2>
-          <p class="section-note">Selected works / 2026</p>
+          <h2>作品精选。</h2>
+          <p class="section-note">从一个数字、一句话，到一段让人看下去的故事。</p>
         </div>
-        <a class="text-link section-action" href="works.html">完整目录 →</a>
+        <a class="text-link section-action" href="works.html">查看全部 <span aria-hidden="true">›</span></a>
       </div>
       <div id="home-works" class="work-grid">
         <noscript>
-          <p class="empty-note">精选作品需要 JavaScript 显示。可以直接打开 <a href="work-xiamen.html">厦门数据故事</a> 或 <a href="work-sleep-earlier.html">早睡一小时海报</a>。</p>
+          <p class="empty-note">可以直接观看 <a href="work-tiger.html">假如你是一枚虎符</a>、<a href="work-door.html">门外的我</a>，或阅读 <a href="work-time-use.html">时间利用数据故事</a>、<a href="work-headline-lab.html">标题编辑实验</a>、<a href="work-typhoon-guide.html">台风行动指南</a>、<a href="work-xiamen.html">厦门数据故事</a>、<a href="work-sleep-earlier.html">早睡一小时海报</a>。</p>
         </noscript>
       </div>
     </div>
   </section>
 
-  <section class="section section-white catalog-preview" id="catalog">
+  <section class="section approach-section" id="approach" aria-labelledby="approach-title">
     <div class="shell">
-      <div class="section-head" data-reveal>
-        <p class="section-number">02</p>
+      <div class="section-head">
         <div class="section-heading">
-          <h2>目录</h2>
-          <p class="section-note">按内容分类。作品会持续加入。</p>
+          <p class="eyebrow">作品背后</p>
+          <h2 id="approach-title">一个数字，<br>怎样改变一个判断。</h2>
         </div>
-        <a class="text-link section-action" href="works.html">完整目录 →</a>
+        <p class="section-note">把结果呈现出来，<br>也让形成结果的过程可以被看见。</p>
       </div>
-
-      <div id="home-catalog" class="category-list">
-        <noscript>
-          <ul class="noscript-list">
-            <li>数据分析（1 件作品）</li>
-            <li>访谈（待加入）</li>
-            <li>社会调查（待加入）</li>
-            <li>设计（1 件作品）</li>
-            <li>影像（待加入）</li>
-            <li>文字（待加入）</li>
-          </ul>
-          <p class="empty-note">目录由 works.js 驱动；请启用 JavaScript，或直接打开 <a href="work-xiamen.html">精选作品</a>。</p>
-        </noscript>
+      <div class="approach-grid">
+        <article class="proof-note" aria-labelledby="proof-title" data-reveal>
+          <p class="proof-label">核对笔记 · 厦门数据故事</p>
+          <h3 id="proof-title">福州 · 2024 年人均 GDP</h3>
+          <dl class="proof-values">
+            <div><dt>原转录值 / 元</dt><dd><s>157,787</s></dd></div>
+            <div><dt>核对后 / 元</dt><dd>167,787</dd></div>
+          </dl>
+          <p class="proof-conclusion">从“厦门第一”，<br>到“福州领先”。</p>
+          <p class="proof-description">重读年鉴并交叉校验后，原先的结论需要改写。比做完一张图更重要的，是愿意回头检查。</p>
+          <a class="text-link" href="work-xiamen.html#chapter-3">查看修正依据 <span aria-hidden="true">↗</span></a>
+        </article>
+        <ol class="method-list">
+          <li><span class="method-number" aria-hidden="true">01</span><div><h3>回到原始材料</h3><p>记录来源、年份与统计口径。先确认数字在说什么，再开始比较。</p></div></li>
+          <li><span class="method-number" aria-hidden="true">02</span><div><h3>让数据互相核对</h3><p>在厦门项目中，收紧校验容差并补充交叉核对后，三处转录错误才显现出来。</p></div></li>
+          <li><span class="method-number" aria-hidden="true">03</span><div><h3>把缺口一起交代</h3><p>未公布的数据保留为空。解释结论，也解释它的边界，让读者能沿着来源继续查证。</p></div></li>
+        </ol>
       </div>
     </div>
   </section>
 
   <section class="section section-white about-section" id="about">
     <div class="shell about-grid">
-      <div class="section-head about-head" data-reveal>
-        <p class="section-number">03</p>
+      <div class="section-head about-head">
+        <p class="eyebrow">关于我</p>
         <div class="section-heading">
-          <h2>关于</h2>
-          <p class="section-note">我是谁，以及我怎么做东西。</p>
+          <h2>还在学习，<br>也在认真做。</h2>
         </div>
       </div>
 
-      <div class="about-content" data-reveal>
+      <div class="about-content">
         <div class="about-copy">
-          <p>我是厦门大学新闻传播学院 2026 级学生。大一还没有分流，我先把时间花在能动手的事情上：找公开数据、读统计年鉴，也做海报、采访与社会调查，把想法变成读者可以进入、操作和查证的作品。</p>
-          <p>我做东西的习惯是先回到原始材料。数字对不上时，先怀疑自己的转录和口径，再去找第二份官方来源；官方没有发布的缺口就留空，不拿推算值补。</p>
+          <p>我是厦门大学新闻传播学院 2026 级学生。从公开数据到采访与视觉设计，我尝试把复杂的信息，变成可以理解、可以查证的作品。</p>
+          <p>先回到原始材料，再交叉核对。数字对不上，就检查转录与口径；资料有缺口，就把缺口写清楚。保持好奇，也保持怀疑。</p>
         </div>
-        <div class="about-learning">
+        <div class="about-learning" data-reveal>
           <p class="aside-label">正在学</p>
           <ul class="learning-list">
             <li><span class="learning-key">工具</span><span class="learning-value">Excel / CSV、ECharts、JavaScript、Python</span></li>
@@ -121,30 +136,22 @@
   </section>
 
   <section class="section contact-section" id="contact">
-    <div class="shell contact-grid">
-      <div class="section-head" data-reveal>
-        <p class="section-number">04</p>
-        <div class="section-heading">
-          <h2>联系我</h2>
-          <p class="section-note">欢迎交流选题、数据或采访线索。</p>
-        </div>
-      </div>
-
-      <div class="contact-content" data-reveal>
-        <ul class="contact-list">
-          <li><a class="contact-link" href="mailto:30620262203383@stu.xmu.edu.cn">30620262203383@stu.xmu.edu.cn</a></li>
-          <li><a class="contact-link" href="tel:13042767195">130 4276 7195</a></li>
-        </ul>
-        <p class="colophon">本站用原生 HTML / CSS / JavaScript 写成，没有构建步骤。作品数据放在 <code>works.js</code> 里，目录会自动更新。</p>
-      </div>
+    <div class="shell contact-inner">
+      <h2>有想法，一起聊聊。</h2>
+      <p class="section-note">欢迎交流选题、数据，或一个值得讲述的故事。</p>
+      <a class="button-primary" href="mailto:30620262203383@stu.xmu.edu.cn">给我写信</a>
+      <ul class="contact-list">
+        <li><a class="contact-link" href="mailto:30620262203383@stu.xmu.edu.cn">30620262203383@stu.xmu.edu.cn</a></li>
+        <li><a class="contact-link" href="tel:13042767195">130 4276 7195</a></li>
+      </ul>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="shell footer-inner">
-    <span>© 2026 周成宇</span>
-    <span><a href="works.html">目录</a> · <a href="#contact">联系</a></span>
+    <span>© 2026 周成宇 · 在厦门，持续观察</span>
+    <span><a href="works.html">全部作品</a> · <a href="#main">回到顶部 ↑</a></span>
   </div>
 </footer>
 

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>厦门：人口第三，城镇化率第一 · 周成宇</title>
 <meta name="description" content="一件数据作品的核对过程：同一座城市，换一把尺子，排名从第三变成第一，再变成第二。">
-<meta name="theme-color" content="#f7f7f5">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-case" data-page="case">
@@ -23,12 +24,10 @@
 <header class="nav">
   <div class="shell nav-inner">
     <a class="brand" href="index.html" aria-label="周成宇作品集首页">
-      <span class="brand-mark" aria-hidden="true">周</span>
-      <span class="brand-text">周成宇 / 数据与文字</span>
+      <span class="brand-text">周成宇 <span class="brand-description">作品集</span></span>
     </a>
     <nav class="nav-links" aria-label="主导航">
-      <a href="works.html">目录</a>
-      <a href="index.html#works">作品</a>
+      <a href="works.html" aria-current="location">作品</a>
       <a href="index.html#about">关于</a>
       <a href="index.html#contact">联系</a>
     </nav>
@@ -164,9 +163,9 @@
       <p>还有一处不是我的转录错误：2023 年厦门六区 GDP 合计比全市少 20.01 亿元。放大重读年鉴原图后，六个区的数字都能对上，差额确实存在于原文。页面按原样呈现，没有替它补齐。</p>
       <p>2025 年的数据也有缺口。缺口不是 0，也不该用推算值填上。</p>
 
-      <div class="matrix-wrap" data-reveal>
+      <div class="matrix-wrap" role="region" aria-labelledby="availability-caption" tabindex="0" data-reveal>
         <table class="matrix">
-          <caption>2025 年三市数据可用性</caption>
+          <caption id="availability-caption">2025 年三市数据可用性</caption>
           <thead>
             <tr><th scope="col">城市</th><th scope="col">常住人口</th><th scope="col">城镇化率</th><th scope="col">人均 GDP</th></tr>
           </thead>
