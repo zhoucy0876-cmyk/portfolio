@@ -142,7 +142,7 @@
       <a class="button-primary" href="mailto:30620262203383@stu.xmu.edu.cn">给我写信</a>
       <ul class="contact-list">
         <li><a class="contact-link" href="mailto:30620262203383@stu.xmu.edu.cn">30620262203383@stu.xmu.edu.cn</a></li>
-        <li><a class="contact-link" href="tel:13042767195">130 4276 7195</a></li>
+        <li><a class="contact-link" id="phone-link" href="#">点击查看电话</a></li>
       </ul>
     </div>
   </section>
@@ -157,5 +157,17 @@
 
 <script src="works.js"></script>
 <script src="site.js"></script>
+<script>
+  (function () {
+    var link = document.getElementById('phone-link');
+    if (!link) return;
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      var parts = ['130', '4276', '7195'];
+      link.href = 'tel:' + parts.join('');
+      link.textContent = parts.join(' ');
+    });
+  })();
+</script>
 </body>
 </html>
