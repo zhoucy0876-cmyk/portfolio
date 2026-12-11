@@ -5,7 +5,7 @@
   const root = doc.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const categories = Array.isArray(window.CATEGORIES) ? window.CATEGORIES.slice() : [];
-  const works = Array.isArray(window.WORKS) ? window.WORKS.slice() : [];
+  const works = Array.isArray(window.WORKS) ? window.WORKS.filter((work) => work.status !== 'draft') : [];
 
   function pad(number) {
     return String(number).padStart(2, '0');
@@ -74,7 +74,7 @@
         ranks.appendChild(row);
       });
       plate.appendChild(ranks);
-      plate.appendChild(el('p', 'tile-rank-note', '同一座城市，三种衡量方式。'));
+      plate.appendChild(el('p', 'tile-rank-note', '三项指标分别排序'));
       media.appendChild(plate);
     } else if (work.image) {
       const img = el('img');
@@ -146,9 +146,9 @@
     const marker = doc.getElementById('study-marker');
     const positions = [...doc.querySelectorAll('.study-scale > span:not(.study-marker)')];
     const notes = [
-      '人口规模位列第三，城市的表现还需要其他尺度。',
-      '城镇化率位列第一；人口规模与城市化程度并不同步。',
-      '人均 GDP 位列第二，同样不能用总量代替。',
+      '人口排名第三，可继续比较城镇化率和人均 GDP。',
+      '城镇化率排名第一，人口规模不等同于城市化程度。',
+      '人均 GDP 排名第二，低于福州。',
     ];
     let animation;
 

@@ -352,8 +352,6 @@ code {
 
 .hero-actions .button-primary { min-height: 48px; font-size: 17px; }
 
-.hero-location { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 40px 0 0; color: var(--muted); font-size: 12px; }
-
 .hero-study {
   min-width: 0;
   padding: 32px;
@@ -2523,14 +2521,6 @@ section[id] {
   background: var(--surface);
 }
 
-.about-head .eyebrow {
-  margin-bottom: 20px;
-  font-size: 16px;
-  color: var(--muted);
-}
-
-
-
 /* ---------- 窄屏 ---------- */
 @media (max-width: 1600px) {
   .chapter-rail {
@@ -2628,7 +2618,6 @@ section[id] {
   .hero-lede { margin-top: 20px; font-size: 17px; }
   .hero-actions { gap: 12px 20px; }
   .hero-actions .text-link { font-size: 15px; }
-  .hero-location { margin-top: 28px; }
   .hero-study { padding: 22px 20px; border-radius: 20px; }
   .study-heading { gap: 10px; font-size: 11px; }
   .study-controls button { padding-inline: 4px; font-size: 12px; }

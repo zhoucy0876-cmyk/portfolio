@@ -31,13 +31,86 @@ window.CATEGORIES = [
 ];
 
 window.WORKS = [
+{
+    "year": 2026,
+    "category": "writing",
+    "slug": "book-exchange",
+    "type": "校园活动 / 内容运营策划",
+    "title": "让一本闲置书找到下一个读者",
+    "summary": "把校园换书拆成招募、交接、退出与复盘，一份尚未执行的完整运营策划。",
+    "link": "work-book-exchange.html",
+    "label": "阅读策划方案",
+    "facts": [],
+    "tags": [
+        "自主策划",
+        "内容运营"
+    ],
+    "image": "assets/campus/book-exchange-cover.webp",
+    "imageAlt": "校园换书策划主视觉：让一本闲置书找到下一位读者",
+    "featured": true,
+    "status": "ready"
+},
+{
+    "year": 2026,
+    "category": "research",
+    "slug": "study-research",
+    "type": "采集准备 / 本地草稿",
+    "title": "自习行为与空间需求",
+    "summary": "问卷、访谈与分时段观察相互核对的校园探索性调查，等待真实数据。",
+    "link": "",
+    "label": "待真实采集",
+    "facts": [],
+    "tags": [
+        "待采集"
+    ],
+    "image": "",
+    "imageAlt": "",
+    "featured": false,
+    "status": "draft"
+},
+{
+    "year": 2026,
+    "category": "interview",
+    "slug": "after-class",
+    "type": "采集准备 / 本地草稿",
+    "title": "下课后，他／她还在做什么",
+    "summary": "围绕持续投入的课外兴趣展开人物采访，等待真实采集。",
+    "link": "",
+    "label": "待真实采集",
+    "facts": [],
+    "tags": [
+        "待采集"
+    ],
+    "image": "",
+    "imageAlt": "",
+    "featured": false,
+    "status": "draft"
+},
+{
+    "year": 2026,
+    "category": "design",
+    "slug": "study-guide",
+    "type": "采集准备 / 本地草稿",
+    "title": "今天去哪自习？",
+    "summary": "思明校区三个学习空间的实用指南，等待实地核验。",
+    "link": "",
+    "label": "待真实采集",
+    "facts": [],
+    "tags": [
+        "待采集"
+    ],
+    "image": "",
+    "imageAlt": "",
+    "featured": false,
+    "status": "draft"
+},
   {
     year: 2026,
     category: 'visual',
     slug: 'tiger',
     type: '历史知识动画 / 78 秒',
     title: '假如你是一枚虎符',
-    summary: '当两半兵符终于相合，真正的难题才开始。用器物视角，重新讲述窃符救赵。',
+    summary: '78 秒历史知识动画。借一枚虎符的视角，讲「窃符救赵」里信物和命令为什么会冲突。',
     link: 'work-tiger.html',
     label: '观看历史短片',
     facts: [],
@@ -66,8 +139,8 @@ window.WORKS = [
     category: 'data',
     slug: 'time-use',
     type: '互动数据新闻',
-    title: '一天 24 小时，时间花在哪',
-    summary: '谁在被平均？从国家统计局时间利用调查，看见有酬与无酬劳动中的时间差异。',
+    title: '时间花在哪',
+    summary: '基于国家统计局 2024 年全国时间利用调查，对比总体平均与参与者平均，并查看有酬、无酬劳动的性别差异。',
     link: 'work-time-use.html',
     label: '阅读数据故事',
     facts: [],
@@ -113,7 +186,7 @@ window.WORKS = [
     type: '数据可视化',
     title: '厦门：人口第三，城镇化率第一',
     summary:
-      '从人口、城镇化率与人均 GDP，重新理解一座城市的位置。',
+      '比较厦门在福建九市的三项指标，并记录三处转录错误如何改写人均 GDP 结论。',
     link: 'work-xiamen.html',
     label: '进入数据故事',
     facts: [
@@ -139,9 +212,9 @@ window.WORKS = [
     category: 'design',
     slug: 'sleep-earlier',
     type: '海报 / 健康科普',
-    title: '早睡一小时，今晚放下手机',
+    title: '早睡一小时',
     summary:
-      '一张面向大学生的健康科普海报，把「早睡」变成今晚可以做的事。',
+      '给大学生的睡前提醒海报，用 23:00 倒计时和 21% 的睡眠数据替代说教。',
     link: 'work-sleep-earlier.html',
     label: '查看海报',
     facts: [],

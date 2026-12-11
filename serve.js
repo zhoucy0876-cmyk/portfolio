@@ -30,6 +30,11 @@ http.createServer((req, res) => {
     res.writeHead(403).end('forbidden');
     return;
   }
+  const relativeFile = path.relative(root, file).split(path.sep).join('/').toLowerCase();
+  if (relativeFile === 'campus-projects/private' || relativeFile.startsWith('campus-projects/private/') || relativeFile.startsWith('campus-projects/backups/')) {
+    res.writeHead(403).end('private project material');
+    return;
+  }
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) {
       res.writeHead(404).end('not found');
